@@ -77,7 +77,7 @@
       oracle: ['Fuentes · Oracle', 'Sistemas transaccionales. Se mapean vistas de producción a la capa bronze; no se toca el origen.', 'vistas de producción'],
       pg: ['Fuentes · PostgreSQL', 'Sistemas transaccionales. Se leen tal como están; el origen no se modifica.', 'solo lectura'],
       cdc: ['Captura · CDC', 'CDC para tablas transaccionales: captura solo lo que cambia y conserva el historial. ETLs en Python; Kafka en evaluación.', 'CDC'],
-      foto: ['Captura · foto', '“Foto” periódica para maestras y dimensiones: son pequeñas y más simples de recargar completas.', 'carga foto'],
+      foto: ['Captura · batch', 'Carga batch periódica para maestras y dimensiones: son pequeñas y más simples de recargar completas.', 'carga batch'],
       bronce: ['Bronze', 'Copia fiel del origen. Es la base para reprocesar sin volver a la fuente.', 'crudo, tal cual'],
       inter: ['Silver (capa intermedia)', 'Limpieza, tipos, llaves y reglas de negocio. Aquí se resuelven los errores, no en el dashboard.', 'reglas de negocio'],
       dim: ['Gold · dimensiones', 'Dimensiones conformadas, recargadas completas para no arrastrar deriva.', 'carga full'],

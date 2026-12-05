@@ -151,7 +151,7 @@
           <div class="arq__col" data-stage="1">
             <p class="arq__stage"><span>02</span> captura</p>
             <button class="node" type="button" data-id="cdc" aria-describedby="arqPanel"><b>CDC</b><small>solo lo que cambia</small></button>
-            <button class="node" type="button" data-id="foto" aria-describedby="arqPanel"><b>Foto</b><small>maestras</small></button>
+            <button class="node" type="button" data-id="foto" aria-describedby="arqPanel"><b>Batch</b><small>maestras</small></button>
           </div>
           <div class="arq__col" data-stage="2">
             <p class="arq__stage"><span>03</span> <i class="chip chip--bronce"></i>bronze</p>
@@ -329,7 +329,7 @@
         </summary>
         <div class="rol__body">
           <ul>
-            <li>Participo en la plataforma de datos on-premise por capas: diseño los modelos estrella de gold (tareo y avance de obra), defino la estrategia de carga (CDC y fotos) y construyo ETLs en Python.</li>
+            <li>Participo en la plataforma de datos on-premise por capas: diseño los modelos estrella de gold (tareo y avance de obra), defino la estrategia de carga (CDC y carga batch) y construyo ETLs en Python.</li>
             <li>Me sumo al proyecto de IA local de la empresa y a Lightdash sobre la capa bronze.</li>
           </ul>
           <p class="rol__tech">PostgreSQL · Oracle · Python · CDC · Lightdash</p>
@@ -468,8 +468,8 @@
     <h2 class="h2" id="notas-t">Notas de <mark>arquitectura</mark></h2>
     <div class="notas">
       <details class="nota">
-        <summary><span class="nota__n">nota 01</span><span class="nota__t">CDC vs. fotos: cuándo usar cada una</span><span class="nota__tag">captura</span><i class="nota__arr" aria-hidden="true">→</i></summary>
-        <p>CDC para tablas transaccionales: captura solo lo que cambia y conserva el historial. Foto para maestras y dimensiones: son pequeñas y más simples de recargar completas.</p>
+        <summary><span class="nota__n">nota 01</span><span class="nota__t">CDC vs. carga batch: cuándo usar cada una</span><span class="nota__tag">captura</span><i class="nota__arr" aria-hidden="true">→</i></summary>
+        <p>CDC para tablas transaccionales: captura solo lo que cambia y conserva el historial. Carga batch para maestras y dimensiones: son pequeñas y más simples de recargar completas.</p>
       </details>
       <details class="nota">
         <summary><span class="nota__n">nota 02</span><span class="nota__t">Por qué la gold es una estrella</span><span class="nota__tag">modelado</span><i class="nota__arr" aria-hidden="true">→</i></summary>
