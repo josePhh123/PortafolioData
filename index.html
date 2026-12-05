@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261205b">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261205c">
 <script>document.documentElement.className='js';</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joseph Guadalupe","jobTitle":"Data Engineer","url":"https://josephh123.github.io/PortafolioData/","sameAs":["https://linkedin.com/in/josephguadalupe-si","https://github.com/josePhh123"]}</script>
 </head>
@@ -152,7 +152,7 @@
           </div>
           <div class="arq__col" data-stage="1">
             <p class="arq__stage"><span>02</span> captura</p>
-            <button class="node" type="button" data-id="cdc" aria-describedby="arqPanel"><b>CDC</b><small>solo lo que cambia</small></button>
+            <button class="node" type="button" data-id="cdc" aria-describedby="arqPanel"><b>CDC</b><small>por fecha de actualización</small></button>
             <button class="node" type="button" data-id="foto" aria-describedby="arqPanel"><b>Completa</b><small>maestras</small></button>
           </div>
           <div class="arq__col" data-stage="2">
@@ -471,7 +471,7 @@
     <div class="notas">
       <details class="nota">
         <summary><span class="nota__n">nota 01</span><span class="nota__t">Incremental (CDC) vs. carga completa: cuándo usar cada una</span><span class="nota__tag">captura</span><i class="nota__arr" aria-hidden="true">→</i></summary>
-        <p>Incremental (CDC) para tablas transaccionales: trae solo lo que cambió desde la última carga. Carga completa para maestras y dimensiones: son pequeñas y más simples de recargar enteras.</p>
+        <p>Incremental (CDC) para tablas transaccionales: trae solo lo que cambió desde la última carga, según su fecha de actualización, y guarda cada cambio como una nueva versión. Carga completa para maestras y dimensiones: son pequeñas y más simples de recargar enteras.</p>
       </details>
       <details class="nota">
         <summary><span class="nota__n">nota 02</span><span class="nota__t">Por qué la gold es un modelo dimensional (estrella)</span><span class="nota__tag">modelado</span><i class="nota__arr" aria-hidden="true">→</i></summary>
@@ -521,7 +521,7 @@
 
 <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
-<script src="assets/js/hero.js?v=20261205b" defer></script>
-<script src="assets/js/main.js?v=20261205b" defer></script>
+<script src="assets/js/hero.js?v=20261205c" defer></script>
+<script src="assets/js/main.js?v=20261205c" defer></script>
 </body>
 </html>

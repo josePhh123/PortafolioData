@@ -76,7 +76,7 @@
     const INFO = {
       oracle: ['Fuentes · Oracle', 'Sistemas transaccionales. Se mapean vistas de producción a la capa bronze; no se toca el origen.', 'vistas de producción'],
       pg: ['Fuentes · PostgreSQL', 'Sistemas transaccionales. Se leen tal como están; el origen no se modifica.', 'solo lectura'],
-      cdc: ['Captura · CDC', 'Carga incremental (CDC) para tablas transaccionales: trae solo lo que cambió desde la última carga. ETLs en Python; Kafka en evaluación.', 'incremental'],
+      cdc: ['Captura · CDC', 'Trae solo las filas con fecha de actualización posterior a la última carga. Si la llave ya existe, se guarda como una nueva versión; si no, como un registro nuevo. ETLs en Python; Kafka en evaluación.', 'incremental'],
       foto: ['Captura · carga completa', 'Carga completa periódica para maestras y dimensiones: son pequeñas y más simples de recargar enteras.', 'carga completa'],
       bronce: ['Bronze', 'Copia fiel del origen. Es la base para reprocesar sin volver a la fuente.', 'crudo, tal cual'],
       inter: ['Silver', 'Limpieza, tipos, llaves y reglas de negocio. Aquí se resuelven los errores, no en el dashboard.', 'reglas de negocio'],
