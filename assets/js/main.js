@@ -79,13 +79,13 @@
       cdc: ['Captura · CDC', 'CDC para tablas transaccionales: captura solo lo que cambia y conserva el historial. ETLs en Python; Kafka en evaluación.', 'CDC'],
       foto: ['Captura · batch', 'Carga batch periódica para maestras y dimensiones: son pequeñas y más simples de recargar completas.', 'carga batch'],
       bronce: ['Bronze', 'Copia fiel del origen. Es la base para reprocesar sin volver a la fuente.', 'crudo, tal cual'],
-      inter: ['Silver (capa intermedia)', 'Limpieza, tipos, llaves y reglas de negocio. Aquí se resuelven los errores, no en el dashboard.', 'reglas de negocio'],
-      dim: ['Gold · dimensiones', 'Dimensiones conformadas, recargadas completas para no arrastrar deriva.', 'carga full'],
+      inter: ['Silver', 'Limpieza, tipos, llaves y reglas de negocio. Aquí se resuelven los errores, no en el dashboard.', 'reglas de negocio'],
+      dim: ['Gold · dimensiones', 'Dimensiones conformadas, recargadas completas para reflejar siempre el maestro actual.', 'carga full'],
       tareo: ['Gold · fct_tareo', 'Hecho de tareo (mano de obra) con sus dimensiones. Carga incremental con versionamiento y campos de auditoría.', 'versionamiento'],
-      avance: ['Gold · fct_avance', 'Avance físico de obra: elemento → especialidad → disciplina; actividad → hito con peso; metrado.', 'modelo estrella'],
+      avance: ['Gold · fct_avance', 'Avance físico de obra por elemento y actividad, medido en metrado.', 'modelo dimensional'],
       pbi: ['Consumo · Power BI', 'Tableros que leen de un modelo ya validado: cada medida tiene una sola definición.', 'BI'],
       lightdash: ['Consumo · Lightdash', 'Exploración de datos sobre las capas de la plataforma.', 'BI'],
-      ia: ['Consumo · IA local', 'Proyecto de IA local: un LLM en servidor propio que consulta datos de trabajadores.', 'LLM local']
+      ia: ['Consumo · IA local', 'Proyecto de IA local: un LLM en servidor propio que responde preguntas sobre el tareo en lenguaje natural.', 'LLM local']
     };
     const nodes = $$('.node', diag), byId = Object.fromEntries(nodes.map(n => [n.dataset.id, n]));
     const stageOf = id => +byId[id].closest('.arq__col').dataset.stage;
