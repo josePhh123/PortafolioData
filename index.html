@@ -188,15 +188,15 @@
 <!-- Marquee -->
 <div class="marquee-clip" aria-hidden="true"><div class="marquee">
   <div class="marquee__track">
-    <p>SQL<i></i>Python<i></i>PostgreSQL<i></i>Oracle<i></i>SQL Server<i></i>CDC<i></i>Medallion<i></i>Modelado estrella<i></i>Databricks<i></i></p>
-    <p>SQL<i></i>Python<i></i>PostgreSQL<i></i>Oracle<i></i>SQL Server<i></i>CDC<i></i>Medallion<i></i>Modelado estrella<i></i>Databricks<i></i></p>
+    <p>SQL<i></i>Python<i></i>PostgreSQL<i></i>Oracle<i></i>SQL Server<i></i>CDC<i></i>Medallion<i></i>Modelado estrella<i></i>Databricks<i></i>PostGIS<i></i>Airflow<i></i>Docker<i></i></p>
+    <p>SQL<i></i>Python<i></i>PostgreSQL<i></i>Oracle<i></i>SQL Server<i></i>CDC<i></i>Medallion<i></i>Modelado estrella<i></i>Databricks<i></i>PostGIS<i></i>Airflow<i></i>Docker<i></i></p>
   </div>
 </div></div>
 
 <!-- ============ 4. PROYECTOS ============ -->
 <section class="sec sec--hueso sobre-claro" id="proyectos" aria-labelledby="proy-t">
   <div class="wrap">
-    <h2 class="h2" id="proy-t">Proyectos con <mark>datos reales</mark></h2>
+    <h2 class="h2" id="proy-t"><mark>Proyectos</mark></h2>
 
     <div class="proy-grid">
       <!-- 1 constructora -->
@@ -250,6 +250,33 @@
         <figure class="card__shot" style="grid-column:1 / -1;margin:8px 0 0">
           <a href="https://github.com/josePhh123/seace-databricks" target="_blank" rel="noopener" style="display:block;border:2px solid #141414;border-radius:14px;overflow:hidden;line-height:0"><img src="assets/img/seace-dashboard.jpg" width="1200" height="926" loading="lazy" alt="Dashboard en Databricks: monto adjudicado en obras públicas del Perú por mes, tipo de procedimiento, departamento y tamaño de obra" style="width:100%;height:auto;display:block"></a>
           <figcaption style="margin-top:8px;font-size:.85rem;opacity:.75">Dashboard en Databricks, generado desde el notebook <code>06_dashboard</code>. Clic para ver el código.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 3 Radar de obras -->
+      <article class="card card--wide" data-cat="datos" aria-labelledby="p6">
+        <div class="card__txt">
+        <p class="card__meta"><span class="pill pill--negro">terminado</span><span class="pill pill--borde">práctica · datos de ejemplo</span><span class="card__n">03</span></p>
+        <h3 class="card__t" id="p6">Radar de obras georreferenciadas con PostGIS y Airflow</h3>
+        <p class="card__prob"><b>Problema:</b> ubicar obras de construcción en el mapa y responder preguntas espaciales (qué obras hay en un distrito o a menos de 2 km de un punto) con una carga diaria confiable.</p>
+        <ol class="track" aria-label="Estado por etapa">
+          <li class="is-done">csv<span class="sr-only">: hecho</span></li><li class="is-done">etl<span class="sr-only">: hecho</span></li><li class="is-done">postgis<span class="sr-only">: hecho</span></li><li class="is-done">airflow<span class="sr-only">: hecho</span></li><li class="is-done">mapa<span class="sr-only">: hecho</span></li>
+        </ol>
+        <p class="track__key" aria-hidden="true"><span class="k-done"></span>todo corre con Docker Compose</p>
+        </div>
+        <div class="card__txt">
+        <ul class="card__list card__list--estado">
+          <li><b>ETL en Python:</b> valida coordenadas y tipos, manda las filas malas a una tabla de calidad de datos y carga con UPSERT idempotente (reintentar no duplica).</li>
+          <li><b>PostGIS:</b> obras como puntos (SRID 4326) y distritos como polígonos; consultas con <code>ST_Contains</code>, <code>ST_DWithin</code> y <code>ST_Distance</code> en metros con <code>geography</code>.</li>
+          <li><b>Airflow:</b> DAG diario con reintentos y un chequeo de frescura que alerta si la última carga tiene más de 24 horas.</li>
+          <li><b>Streamlit:</b> mapa por capas (distritos y obras por tipo) con filtros por distrito y tipo.</li>
+        </ul>
+        <ul class="card__stack" aria-label="Stack"><li>PostgreSQL</li><li>PostGIS</li><li>Python</li><li>Airflow</li><li>Docker Compose</li><li>Streamlit</li><li>pydeck</li></ul>
+        <p class="card__links"><a class="card__a" href="https://github.com/josePhh123/radar-obras" target="_blank" rel="noopener">Ver código y arquitectura en GitHub<span class="sr-only"> (abre en otra pestaña)</span> ↗</a></p>
+        </div>
+        <figure class="card__shot" style="grid-column:1 / -1;margin:8px 0 0">
+          <a href="https://github.com/josePhh123/radar-obras" target="_blank" rel="noopener" style="display:block;border:2px solid #141414;border-radius:14px;overflow:hidden;line-height:0"><img src="assets/img/radar-obras-mapa.jpg" width="1038" height="731" loading="lazy" alt="App Streamlit: obras de construcción coloreadas por tipo sobre los distritos de San Isidro, Miraflores y Santiago de Surco en Lima" style="width:100%;height:auto;display:block"></a>
+          <figcaption style="margin-top:8px;font-size:.85rem;opacity:.75">App en Streamlit sobre PostGIS. Clic para ver el código.</figcaption>
         </figure>
       </article>
 
