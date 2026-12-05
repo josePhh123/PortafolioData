@@ -76,11 +76,11 @@
     const INFO = {
       oracle: ['Fuentes · Oracle', 'Sistemas transaccionales. Se mapean vistas de producción a la capa bronze; no se toca el origen.', 'vistas de producción'],
       pg: ['Fuentes · PostgreSQL', 'Sistemas transaccionales. Se leen tal como están; el origen no se modifica.', 'solo lectura'],
-      cdc: ['Captura · CDC', 'CDC para tablas transaccionales: captura solo lo que cambia y conserva el historial. ETLs en Python; Kafka en evaluación.', 'CDC'],
-      foto: ['Captura · batch', 'Carga batch periódica para maestras y dimensiones: son pequeñas y más simples de recargar completas.', 'carga batch'],
+      cdc: ['Captura · CDC', 'Carga incremental (CDC) para tablas transaccionales: trae solo lo que cambió desde la última carga. ETLs en Python; Kafka en evaluación.', 'incremental'],
+      foto: ['Captura · carga completa', 'Carga completa periódica para maestras y dimensiones: son pequeñas y más simples de recargar enteras.', 'carga completa'],
       bronce: ['Bronze', 'Copia fiel del origen. Es la base para reprocesar sin volver a la fuente.', 'crudo, tal cual'],
       inter: ['Silver', 'Limpieza, tipos, llaves y reglas de negocio. Aquí se resuelven los errores, no en el dashboard.', 'reglas de negocio'],
-      dim: ['Gold · dimensiones', 'Dimensiones conformadas, recargadas completas para reflejar siempre el maestro actual.', 'carga full'],
+      dim: ['Gold · dimensiones', 'Dimensiones conformadas, recargadas completas para reflejar siempre el maestro actual.', 'carga completa'],
       tareo: ['Gold · fct_tareo', 'Hecho de tareo (mano de obra) con sus dimensiones. Carga incremental con versionamiento y campos de auditoría.', 'versionamiento'],
       avance: ['Gold · fct_avance', 'Avance físico de obra por elemento y actividad, medido en metrado.', 'modelo dimensional'],
       pbi: ['Consumo · Power BI', 'Tableros que leen de un modelo ya validado: cada medida tiene una sola definición.', 'BI'],
@@ -316,6 +316,11 @@
 
   /* ---------- Volver arriba = volver a correr el pipeline ---------- */
   const toTop = $('#toTop');
+  if (toTop) {
+    // Flotante: visible solo cuando el hero salió de pantalla
+    if (hasIO && heroEl) new IntersectionObserver(([e]) => toTop.classList.toggle('is-visible', !e.isIntersecting)).observe(heroEl);
+    else toTop.classList.add('is-visible');
+  }
   if (toTop) toTop.addEventListener('click', () => {
     scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     $('.brand', heroEl).focus({ preventScroll: true });

@@ -62,13 +62,15 @@
       <p class="lead">Diseño y construyo plataformas de datos por capas, del sistema transaccional al modelo dimensional.</p>
       <div class="ctas">
         <a class="btn btn--y" href="#proyectos" data-cursor="→ proyectos">Ver proyectos</a>
-        <button class="btn btn--g" id="replay" type="button" data-cursor="replay"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3h3"/></svg>Volver a correr el pipeline</button>
+        <p class="hero__links">
+          <a href="https://linkedin.com/in/josephguadalupe-si" target="_blank" rel="noopener" data-cursor="linkedin">LinkedIn<span class="sr-only"> (abre en otra pestaña)</span> ↗</a>
+          <a href="https://github.com/josePhh123" target="_blank" rel="noopener" data-cursor="github">GitHub<span class="sr-only"> (abre en otra pestaña)</span> ↗</a>
+        </p>
       </div>
-      <p class="hero__links">
-        <a href="https://linkedin.com/in/josephguadalupe-si" target="_blank" rel="noopener" data-cursor="linkedin">LinkedIn<span class="sr-only"> (abre en otra pestaña)</span> ↗</a>
-        <a href="https://github.com/josePhh123" target="_blank" rel="noopener" data-cursor="github">GitHub<span class="sr-only"> (abre en otra pestaña)</span> ↗</a>
-      </p>
-      <p class="status" id="heroStatus" aria-hidden="true">run #1 · 180 series · 10 080 filas · 0.0 s</p>
+      <div class="runline">
+        <button class="rerun" id="replay" type="button" data-cursor="replay" aria-label="Volver a correr el pipeline">↻ re-run</button>
+        <p class="status" id="heroStatus" aria-hidden="true">run #1 · 180 series · 10 080 filas · 0.0 s</p>
+      </div>
       <span class="sr-only" id="heroLive" aria-live="polite"></span>
     </div>
   </div>
@@ -151,7 +153,7 @@
           <div class="arq__col" data-stage="1">
             <p class="arq__stage"><span>02</span> captura</p>
             <button class="node" type="button" data-id="cdc" aria-describedby="arqPanel"><b>CDC</b><small>solo lo que cambia</small></button>
-            <button class="node" type="button" data-id="foto" aria-describedby="arqPanel"><b>Batch</b><small>maestras</small></button>
+            <button class="node" type="button" data-id="foto" aria-describedby="arqPanel"><b>Completa</b><small>maestras</small></button>
           </div>
           <div class="arq__col" data-stage="2">
             <p class="arq__stage"><span>03</span> <i class="chip chip--bronce"></i>bronze</p>
@@ -163,7 +165,7 @@
           </div>
           <div class="arq__col" data-stage="4">
             <p class="arq__stage"><span>05</span> <i class="chip chip--gold"></i>gold</p>
-            <button class="node" type="button" data-id="dim" aria-describedby="arqPanel"><b>dim_*</b><small>carga full</small></button>
+            <button class="node" type="button" data-id="dim" aria-describedby="arqPanel"><b>dim_*</b><small>carga completa</small></button>
             <button class="node" type="button" data-id="tareo" aria-describedby="arqPanel"><b>fct_tareo</b><small>incremental</small></button>
             <button class="node" type="button" data-id="avance" aria-describedby="arqPanel"><b>fct_avance</b><small>incremental</small></button>
           </div>
@@ -250,7 +252,7 @@
         <div class="card__txt">
         <p class="card__meta"><span class="pill pill--negro">terminado</span><span class="card__n">03</span></p>
         <h3 class="card__t" id="p6">Radar de obras georreferenciadas con PostGIS y Airflow</h3>
-        <p class="card__prob"><b>Problema:</b> ubicar obras de construcción en el mapa y responder preguntas espaciales (qué obras hay en un distrito o a menos de 2 km de un punto) con una carga diaria confiable.</p>
+        <p class="card__prob">Ubica obras de construcción en un mapa y responde preguntas espaciales: qué obras hay en cada distrito o cerca de un punto.</p>
         <ol class="track" aria-label="Estado por etapa">
           <li class="is-done">csv<span class="sr-only">: hecho</span></li><li class="is-done">etl<span class="sr-only">: hecho</span></li><li class="is-done">postgis<span class="sr-only">: hecho</span></li><li class="is-done">airflow<span class="sr-only">: hecho</span></li><li class="is-done">mapa<span class="sr-only">: hecho</span></li>
         </ol>
@@ -329,7 +331,7 @@
         </summary>
         <div class="rol__body">
           <ul>
-            <li>Participo en la plataforma de datos on-premise por capas: diseño los modelos dimensionales de gold (tareo y avance de obra), defino la estrategia de carga (CDC y carga batch) y construyo ETLs en Python.</li>
+            <li>Participo en la plataforma de datos on-premise por capas: diseño los modelos dimensionales de gold (tareo y avance de obra), defino la estrategia de carga (incremental con CDC y carga completa) y construyo ETLs en Python.</li>
             <li>Me sumo al proyecto de IA local de la empresa y a Lightdash sobre la capa bronze.</li>
           </ul>
           <p class="rol__tech">PostgreSQL · Oracle · Python · CDC · Lightdash</p>
@@ -405,7 +407,7 @@
       <div class="tabla" data-group="ingenieria de datos">
         <h3><button type="button" aria-expanded="true">stack.ingenieria_datos <span class="cnt">9 filas</span></button></h3>
         <table><thead class="sr-only"><tr><th scope="col">Herramienta</th><th scope="col">Nivel</th></tr></thead><tbody>
-          <tr><td>Medallion</td><td>uso diario</td></tr><tr><td>CDC</td><td>uso diario</td></tr><tr><td>ETL / ELT</td><td>uso diario</td></tr>
+          <tr><td>Medallion</td><td>uso diario</td></tr><tr><td>Carga incremental (CDC)</td><td>uso diario</td></tr><tr><td>ETL / ELT</td><td>uso diario</td></tr>
           <tr><td>Modelado dimensional</td><td>uso diario</td></tr><tr><td>Versionamiento y auditoría</td><td>uso diario</td></tr>
           <tr><td>Gobierno de datos</td><td>en proyectos</td></tr><tr><td>Airflow</td><td>en proyectos</td></tr><tr><td>Docker</td><td>en proyectos</td></tr><tr><td>Kafka</td><td>aprendiendo</td></tr>
         </tbody></table>
@@ -468,8 +470,8 @@
     <h2 class="h2" id="notas-t">Notas de <mark>arquitectura</mark></h2>
     <div class="notas">
       <details class="nota">
-        <summary><span class="nota__n">nota 01</span><span class="nota__t">CDC vs. carga batch: cuándo usar cada una</span><span class="nota__tag">captura</span><i class="nota__arr" aria-hidden="true">→</i></summary>
-        <p>CDC para tablas transaccionales: captura solo lo que cambia y conserva el historial. Carga batch para maestras y dimensiones: son pequeñas y más simples de recargar completas.</p>
+        <summary><span class="nota__n">nota 01</span><span class="nota__t">Incremental (CDC) vs. carga completa: cuándo usar cada una</span><span class="nota__tag">captura</span><i class="nota__arr" aria-hidden="true">→</i></summary>
+        <p>Incremental (CDC) para tablas transaccionales: trae solo lo que cambió desde la última carga. Carga completa para maestras y dimensiones: son pequeñas y más simples de recargar enteras.</p>
       </details>
       <details class="nota">
         <summary><span class="nota__n">nota 02</span><span class="nota__t">Por qué la gold es un modelo dimensional (estrella)</span><span class="nota__tag">modelado</span><i class="nota__arr" aria-hidden="true">→</i></summary>
@@ -488,8 +490,7 @@
   <div class="wrap">
     <div class="contacto__grid">
       <div>
-        <h2 class="h2 h2--cierre" id="contacto-t">¿Tienes datos en Oracle, PostgreSQL o SQL Server que necesitan <mark>un modelo</mark>?</h2>
-        <p class="contacto__p">Conversemos por LinkedIn o revisa mi GitHub.</p>
+        <h2 class="h2 h2--cierre" id="contacto-t">¿Tienes datos que extraer, ordenar, modelar o automatizar? <mark>Conversemos.</mark></h2>
       </div>
       <div class="ccard sobre-claro" data-reveal>
         <a class="ccard__row" href="https://linkedin.com/in/josephguadalupe-si" target="_blank" rel="noopener" data-cursor="linkedin">
@@ -512,10 +513,11 @@
     <a href="#arquitectura">Arquitectura</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a>
   </nav>
   <div class="pie__end">
-    <button class="pie__top" type="button" id="toTop">Volver arriba ↑</button>
     <p>© 2026 Joseph Guadalupe</p>
   </div>
 </footer>
+
+<button class="totop" type="button" id="toTop" aria-label="Volver arriba" data-cursor="arriba">↑</button>
 
 <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
