@@ -198,8 +198,8 @@
           <h3 class="card__t" id="p1">Plataforma de datos para una constructora líder del Perú</h3>
           <p class="card__prob"><b>Problema:</b> los datos de obra viven en sistemas transaccionales y no hay un modelo único para medir avance y mano de obra.</p>
           <ul class="card__list">
-            <li>Diseñé el modelo dimensional en estrella de la capa gold: tareo (fact + dimensiones) y avance físico de obra (elemento → especialidad → disciplina; actividad → hito con peso).</li>
-            <li>Defino la estrategia de carga: CDC para tablas transaccionales y fotos para maestras; incremental con versionamiento y campos de auditoría, full para dimensiones.</li>
+            <li>Diseñé el modelo en estrella de la capa gold para medir la mano de obra y el avance físico de las obras.</li>
+            <li>Defino cómo se carga cada tabla (incremental o completa), guardando el historial de cambios para que cada dato sea trazable.</li>
             <li>Mapeo las vistas de producción de Oracle a bronze con ETLs en Python.</li>
             <li>Participo en la arquitectura por capas del data lake on-premise en PostgreSQL: bronze → silver (capa intermedia) → gold.</li>
           </ul>
